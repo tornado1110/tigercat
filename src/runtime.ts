@@ -389,7 +389,7 @@ interface PromptSession {
 class LoadedSession implements PromptSession {
   /**
    * `sessionId` is the id that was sent on `session/load`, not a field read
-   * back from the response. codex-acp 2.7.0 omits `sessionId` on that
+   * back from the response. codex-acp 2.12.1 omits `sessionId` on that
    * response, so this handle cannot disagree with the stored id and
    * `session_mismatch` does not fire for it.
    */
