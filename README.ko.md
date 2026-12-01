@@ -1,4 +1,4 @@
-<!-- i18n-source: README.md @ f02d970495abadaacbb5f8866a85c49f9231fd64 -->
+<!-- i18n-source: README.md @ 1bbbeab99cad4be850be20739042f94de8b09a65 -->
 > 간체 중국어판이 기준입니다. 이 번역은 원문보다 늦을 수 있으며, 기계 번역의 도움을 받았습니다. 수정은 환영합니다.
 
 # TigerCat
@@ -62,7 +62,7 @@ TIGERCAT_RUNTIME_LIVE=1 tigercat runtime test codex
 | `claude-code` | `@agentclientprotocol/claude-agent-acp` | 0.113.0 | `claude-agent-acp` |
 | `codex` | `@agentclientprotocol/codex-acp` | 2.12.1 | `codex-acp` |
 
-이 버전들은 2026-11-18에 npm registry에서 고정했습니다. `claude-code`는 `CLAUDE_AGENT_ACP_PROTOCOL=v1`을 붙여 시작하므로, 세션은 이 클라이언트가 구현한 안정적인 v1 수명 주기(`session/new`, `session/prompt`, `session/cancel`)에 머뭅니다. adapter를 이미 설치했다면 그것이 `npx`를 대신합니다.
+이 버전들은 2026-12-01에 npm registry에서 고정했습니다. `claude-code`는 `CLAUDE_AGENT_ACP_PROTOCOL=v1`을 붙여 시작하므로, 세션은 이 클라이언트가 구현한 안정적인 v1 수명 주기(`session/new`, `session/prompt`, `session/cancel`)에 머뭅니다. adapter를 이미 설치했다면 그것이 `npx`를 대신합니다.
 
 ```bash
 TIGERCAT_CLAUDE_CODE_ACP=/usr/local/bin/claude-agent-acp tigercat runtime test claude-code

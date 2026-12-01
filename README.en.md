@@ -1,4 +1,4 @@
-<!-- i18n-source: README.md @ f02d970495abadaacbb5f8866a85c49f9231fd64 -->
+<!-- i18n-source: README.md @ 1bbbeab99cad4be850be20739042f94de8b09a65 -->
 > The Simplified Chinese version is authoritative. This translation may lag behind it. Machine-assisted translation; corrections are welcome.
 
 # TigerCat
@@ -67,7 +67,7 @@ TIGERCAT_RUNTIME_LIVE=1 tigercat runtime test codex
 | `claude-code` | `@agentclientprotocol/claude-agent-acp` | 0.113.0 | `claude-agent-acp` |
 | `codex` | `@agentclientprotocol/codex-acp` | 2.12.1 | `codex-acp` |
 
-Versions were pinned from the npm registry on 2026-11-18. `claude-code` is started with `CLAUDE_AGENT_ACP_PROTOCOL=v1` so the session stays on the stable v1 lifecycle this client implements (`session/new`, `session/prompt`, `session/cancel`). An adapter you already installed replaces `npx`:
+Versions were pinned from the npm registry on 2026-12-01. `claude-code` is started with `CLAUDE_AGENT_ACP_PROTOCOL=v1` so the session stays on the stable v1 lifecycle this client implements (`session/new`, `session/prompt`, `session/cancel`). An adapter you already installed replaces `npx`:
 
 ```bash
 TIGERCAT_CLAUDE_CODE_ACP=/usr/local/bin/claude-agent-acp tigercat runtime test claude-code

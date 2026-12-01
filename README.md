@@ -81,7 +81,7 @@ TIGERCAT_RUNTIME_LIVE=1 tigercat runtime test codex
 | `claude-code` | `@agentclientprotocol/claude-agent-acp` | 0.113.0 | `claude-agent-acp` |
 | `codex` | `@agentclientprotocol/codex-acp` | 2.12.1 | `codex-acp` |
 
-这些版本号是 2026-11-18 从 npm registry 钉住的。`claude-code` 启动时带上 `CLAUDE_AGENT_ACP_PROTOCOL=v1`，让会话留在本客户端所实现的稳定 v1 生命周期上（`session/new`、`session/prompt`、`session/cancel`）。如果你已经装好 adapter，它会代替 `npx`：
+这些版本号是 2026-12-01 从 npm registry 钉住的。`claude-code` 启动时带上 `CLAUDE_AGENT_ACP_PROTOCOL=v1`，让会话留在本客户端所实现的稳定 v1 生命周期上（`session/new`、`session/prompt`、`session/cancel`）。如果你已经装好 adapter，它会代替 `npx`：
 
 ```bash
 TIGERCAT_CLAUDE_CODE_ACP=/usr/local/bin/claude-agent-acp tigercat runtime test claude-code

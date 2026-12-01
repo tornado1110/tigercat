@@ -1,4 +1,4 @@
-<!-- i18n-source: README.md @ f02d970495abadaacbb5f8866a85c49f9231fd64 -->
+<!-- i18n-source: README.md @ 1bbbeab99cad4be850be20739042f94de8b09a65 -->
 > 簡体字中国語版が正本です。この翻訳は遅れることがあり、機械翻訳の助けを借りて作りました。訂正を歓迎します。
 
 # TigerCat
@@ -62,7 +62,7 @@ TIGERCAT_RUNTIME_LIVE=1 tigercat runtime test codex
 | `claude-code` | `@agentclientprotocol/claude-agent-acp` | 0.113.0 | `claude-agent-acp` |
 | `codex` | `@agentclientprotocol/codex-acp` | 2.12.1 | `codex-acp` |
 
-これらのバージョンは 2026-11-18 に npm registry からピン留めしました。`claude-code` は `CLAUDE_AGENT_ACP_PROTOCOL=v1` を付けて起動し、セッションを、このクライアントが実装している安定版 v1 のライフサイクル（`session/new`、`session/prompt`、`session/cancel`）に留めます。adapter を既にインストールしてある場合、それが `npx` の代わりになります。
+これらのバージョンは 2026-12-01 に npm registry からピン留めしました。`claude-code` は `CLAUDE_AGENT_ACP_PROTOCOL=v1` を付けて起動し、セッションを、このクライアントが実装している安定版 v1 のライフサイクル（`session/new`、`session/prompt`、`session/cancel`）に留めます。adapter を既にインストールしてある場合、それが `npx` の代わりになります。
 
 ```bash
 TIGERCAT_CLAUDE_CODE_ACP=/usr/local/bin/claude-agent-acp tigercat runtime test claude-code
