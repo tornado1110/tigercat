@@ -45,8 +45,8 @@
     "docs:i18n-check": "node scripts/i18n-check.mjs"
   },
   "dependencies": {
-    "@agentclientprotocol/claude-agent-acp": "0.108.0",
-    "@agentclientprotocol/codex-acp": "2.7.0",
+    "@agentclientprotocol/claude-agent-acp": "0.113.0",
+    "@agentclientprotocol/codex-acp": "2.12.1",
     "@agentclientprotocol/sdk": "2.7.0",
     "@larksuiteoapi/node-sdk": "1.76.0",
     "@modelcontextprotocol/sdk": "1.32.2",

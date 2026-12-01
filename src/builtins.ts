@@ -7,7 +7,7 @@ import { TigerError } from "./errors.js";
 import type { AppConfig, PermissionPolicy, RuntimeConfig } from "./types.js";
 
 /**
- * Pinned from the npm registry on 2026-11-18.
+ * Pinned from the npm registry on 2026-12-01.
  * Claude Code has no native ACP mode. The supported path is
  * `@agentclientprotocol/claude-agent-acp` (bin `claude-agent-acp`).
  * Codex has no native ACP mode. The supported path is
@@ -15,15 +15,15 @@ import type { AppConfig, PermissionPolicy, RuntimeConfig } from "./types.js";
  * `zed-industries/codex-acp` repository is not the current package.
  */
 export const CLAUDE_AGENT_ACP_PACKAGE = "@agentclientprotocol/claude-agent-acp";
-export const CLAUDE_AGENT_ACP_VERSION = "0.108.0";
+export const CLAUDE_AGENT_ACP_VERSION = "0.113.0";
 export const CODEX_ACP_PACKAGE = "@agentclientprotocol/codex-acp";
-export const CODEX_ACP_VERSION = "2.7.0";
+export const CODEX_ACP_VERSION = "2.12.1";
 
 /**
- * `agentInfo.name` from each pinned adapter's `initialize` response.
- * claude-agent-acp 0.108.0 sets `agentInfo.name` to `package.json`'s `name`
- * in `dist/v1/acp-agent.js` (and the same string in `dist/v2/agent.js`).
- * codex-acp 2.7.0 sets it from the bundled `package.json` `name` in `dist/index.js`.
+ * `agentInfo.name` and `agentInfo.version` from each pinned adapter's `initialize` response.
+ * claude-agent-acp 0.113.0 sets both from `package.json` in `dist/v1/acp-agent.js`.
+ * `dist/v2/agent.js` writes that same name and version on `info`.
+ * codex-acp 2.12.1 sets both from the bundled `package.json` in `dist/index.js`.
  */
 export const CLAUDE_AGENT_INFO_NAME = "@agentclientprotocol/claude-agent-acp";
 export const CODEX_AGENT_INFO_NAME = "@agentclientprotocol/codex-acp";

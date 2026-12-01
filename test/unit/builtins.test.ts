@@ -26,13 +26,13 @@ const quiet: NodeJS.ProcessEnv = { PATH: "" };
 describe("session restore identity gate", () => {
   it("allowlists only the pinned adapter name and version pairs", () => {
     expect(RESTORE_IDENTITY_ALLOWLIST).toEqual([
-      { name: "@agentclientprotocol/claude-agent-acp", version: "0.108.0" },
-      { name: "@agentclientprotocol/codex-acp", version: "2.7.0" },
+      { name: "@agentclientprotocol/claude-agent-acp", version: "0.113.0" },
+      { name: "@agentclientprotocol/codex-acp", version: "2.12.1" },
     ]);
     expect(CLAUDE_AGENT_INFO_NAME).toBe("@agentclientprotocol/claude-agent-acp");
     expect(CODEX_AGENT_INFO_NAME).toBe("@agentclientprotocol/codex-acp");
-    expect(CLAUDE_AGENT_ACP_VERSION).toBe("0.108.0");
-    expect(CODEX_ACP_VERSION).toBe("2.7.0");
+    expect(CLAUDE_AGENT_ACP_VERSION).toBe("0.113.0");
+    expect(CODEX_ACP_VERSION).toBe("2.12.1");
   });
 
   it("allows an exact allowlisted identity only when loadSession is true", () => {
@@ -62,7 +62,7 @@ describe("built-in ACP runtimes", () => {
     const npxCliExists = process.platform === "win32" && existsSync(npxCliPath(process.execPath));
     const claudeNpx = buildAdapterCommand(process.platform, quiet, {
       execPath: process.execPath,
-      npxArgs: ["-y", "@agentclientprotocol/claude-agent-acp@0.108.0"],
+      npxArgs: ["-y", "@agentclientprotocol/claude-agent-acp@0.113.0"],
       npxCliExists,
     });
     if (existsSync(installedClaude)) {
@@ -70,13 +70,13 @@ describe("built-in ACP runtimes", () => {
       expect(claude.args).toEqual([installedClaude]);
     } else {
       expect(claude.command).toBe(process.platform === "win32" ? claudeNpx.command : "npx");
-      expect(claude.args).toEqual(process.platform === "win32" ? claudeNpx.args : ["-y", "@agentclientprotocol/claude-agent-acp@0.108.0"]);
+      expect(claude.args).toEqual(process.platform === "win32" ? claudeNpx.args : ["-y", "@agentclientprotocol/claude-agent-acp@0.113.0"]);
     }
     expect(claude.env.CLAUDE_AGENT_ACP_PROTOCOL).toBe("v1");
     expect(claude.env.CLAUDE_CODE_EXECUTABLE).toBeUndefined();
     const codexNpx = buildAdapterCommand(process.platform, quiet, {
       execPath: process.execPath,
-      npxArgs: ["-y", "@agentclientprotocol/codex-acp@2.7.0"],
+      npxArgs: ["-y", "@agentclientprotocol/codex-acp@2.12.1"],
       npxCliExists,
     });
     if (existsSync(installedCodex)) {
@@ -84,7 +84,7 @@ describe("built-in ACP runtimes", () => {
       expect(codex.args).toEqual([installedCodex]);
     } else {
       expect(codex.command).toBe(process.platform === "win32" ? codexNpx.command : "npx");
-      expect(codex.args).toEqual(process.platform === "win32" ? codexNpx.args : ["-y", "@agentclientprotocol/codex-acp@2.7.0"]);
+      expect(codex.args).toEqual(process.platform === "win32" ? codexNpx.args : ["-y", "@agentclientprotocol/codex-acp@2.12.1"]);
     }
     expect(codex.env.CODEX_PATH).toBeUndefined();
   });
@@ -106,7 +106,7 @@ describe("built-in ACP runtimes", () => {
   it("uses the adapter when a real run is requested", () => {
     const plan = planRuntimeTest(defaultConfig(), "codex", { PATH: "", TIGERCAT_RUNTIME_LIVE: "1" });
     expect(plan.mode).toBe("adapter");
-    expect(plan.launch.command === process.execPath || plan.launch.args.join(" ").includes("@agentclientprotocol/codex-acp@2.7.0")).toBe(true);
+    expect(plan.launch.command === process.execPath || plan.launch.args.join(" ").includes("@agentclientprotocol/codex-acp@2.12.1")).toBe(true);
   });
 
   it("discovers local vendor binaries from PATH without an environment override", () => {
@@ -179,18 +179,18 @@ describe("buildAdapterCommand", () => {
   it("uses npx on posix", () => {
     expect(buildAdapterCommand("linux", {}, {
       execPath: "/usr/bin/node",
-      npxArgs: ["-y", "@agentclientprotocol/codex-acp@2.7.0"],
+      npxArgs: ["-y", "@agentclientprotocol/codex-acp@2.12.1"],
       npxCliExists: true,
     })).toEqual({
       command: "npx",
-      args: ["-y", "@agentclientprotocol/codex-acp@2.7.0"],
+      args: ["-y", "@agentclientprotocol/codex-acp@2.12.1"],
     });
   });
 
   it("runs npx-cli.js with node on win32 when the file exists", () => {
     const command = buildAdapterCommand("win32", {}, {
       execPath,
-      npxArgs: ["-y", "@agentclientprotocol/claude-agent-acp@0.108.0"],
+      npxArgs: ["-y", "@agentclientprotocol/claude-agent-acp@0.113.0"],
       npxCliExists: true,
     });
     expect(command.command).toBe(execPath);
@@ -198,7 +198,7 @@ describe("buildAdapterCommand", () => {
     expect(command.args).toEqual([
       npxCliPath(execPath, "win32"),
       "-y",
-      "@agentclientprotocol/claude-agent-acp@0.108.0",
+      "@agentclientprotocol/claude-agent-acp@0.113.0",
     ]);
     expect(command.args[0]).toBe("C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npx-cli.js");
   });

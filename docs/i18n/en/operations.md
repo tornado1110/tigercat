@@ -1,4 +1,4 @@
-<!-- i18n-source: docs/operations.md @ 73877ed61c016ea51e1037a352abfca41541e440 -->
+<!-- i18n-source: docs/operations.md @ 40ac147ea8a7ea9a17e3cbffa3f11e0a41d26e0c -->
 > The Simplified Chinese version is authoritative. This translation may lag behind it. Machine-assisted translation; corrections are welcome.
 
 # Operating TigerCat
@@ -24,7 +24,7 @@ are marked tested.
 | Scripted Router when `coordinator_runtime` is unset | tested with the in-process scripted brain |
 | ACP Router process named by `coordinator_runtime` | implemented (`launchCoordinator`); not run against a real model |
 | sqlite Threads, event log, and pending Router queue survive a new process | implemented in `Engine.start` |
-| Worker ACP sessions survive a restart | Decided from `initialize` `agentInfo`, not from the runtime name. The allowlist is only `@agentclientprotocol/claude-agent-acp` `0.108.0` and `@agentclientprotocol/codex-acp` `2.7.0`, and only when `loadSession` is true. Those `agentInfo.name` strings come from the installed pinned adapters. The same name at another version is `lost` (reason `builtin_no_restore`). When `loadSession` is not true, the reason is `load_unsupported`. Any other `agentInfo.name` keeps the subscription when `loadSession` was advertised and `session/load` succeeds. A runtime named `claude-code` is judged by the adapter it actually runs. `session/update` replay while `session/load` is in flight is not stored as a new `worker.update` and is not forwarded. `running` or `starting` is `in_flight_turn` and does not call `session/load`. codex-acp 2.7.0's load response has no `sessionId`, so `session_mismatch` does not fire for it. Automated tests use a stdio stub. This does not mean M0 is passed |
+| Worker ACP sessions survive a restart | Decided from `initialize` `agentInfo`, not from the runtime name. The allowlist is only `@agentclientprotocol/claude-agent-acp` `0.113.0` and `@agentclientprotocol/codex-acp` `2.12.1`, and only when `loadSession` is true. Those `agentInfo.name` strings come from the installed pinned adapters. The same name at another version is `lost` (reason `builtin_no_restore`). When `loadSession` is not true, the reason is `load_unsupported`. Any other `agentInfo.name` keeps the subscription when `loadSession` was advertised and `session/load` succeeds. A runtime named `claude-code` is judged by the adapter it actually runs. `session/update` replay while `session/load` is in flight is not stored as a new `worker.update` and is not forwarded. `running` or `starting` is `in_flight_turn` and does not call `session/load`. codex-acp 2.12.1's load response has no `sessionId`, so `session_mismatch` does not fire for it. Automated tests use a stdio stub. This does not mean M0 is passed |
 | Orphan worker processes reaped on the next start | implemented. A recorded pid whose command line still matches that runtime is killed before recovery. Tested with the stdio stub. On Windows a process is killed only when its command line can be read and matches |
 | Feishu or DingTalk inside TigerCat | not implemented; those channels stay in the host |
 | DeepSeek Chat Completions Router (`router.provider = "deepseek"`) | implemented; reads `DEEPSEEK_API_KEY`; not live-tested |
@@ -265,7 +265,7 @@ Restore does not look at the runtime name. It looks at `agentInfo.name`,
 `agentInfo.version`, and `agentCapabilities.loadSession` in the `initialize`
 response. `session/load` is allowed only for the identities the installed
 pinned adapters report: `@agentclientprotocol/claude-agent-acp` version
-`0.108.0`, and `@agentclientprotocol/codex-acp` version `2.7.0`, and only when
+`0.113.0`, and `@agentclientprotocol/codex-acp` version `2.12.1`, and only when
 `loadSession` is true. When `agentInfo.name` is one of those two names but the
 version is not on the list, `session/load` is not sent, the Worker is `lost`
 with reason `builtin_no_restore`, and the subscription returns to the Router.
@@ -283,7 +283,7 @@ conversation text. Feishu and the upstream ACP channel forward only
 `worker.turn_end` and `worker.error`, so none of these rows are delivered
 externally. `running` or `starting` stays `in_flight_turn`
 above and is not loaded just because the identity is allowlisted. Restart
-does not write `interrupted`. codex-acp 2.7.0's `session/load` response has
+does not write `interrupted`. codex-acp 2.12.1's `session/load` response has
 no `sessionId` field. The handle keeps the id that was requested, so
 `session_mismatch` does not fire on that path. That check is unchanged.
 Automated tests use a stdio stub that reports these identities. This
@@ -382,14 +382,14 @@ like a Worker that never reaches `worker.turn_end`.
 - The default worker runtime name `worker` is not a built-in.
 - Restart decides `session/load` from `initialize` `agentInfo`, not from the
   runtime name. The allowlist is only `@agentclientprotocol/claude-agent-acp`
-  `0.108.0` and `@agentclientprotocol/codex-acp` `2.7.0`, and only when
+  `0.113.0` and `@agentclientprotocol/codex-acp` `2.12.1`, and only when
   `loadSession` is true. Another version of the same name is
   `builtin_no_restore` and does not send `session/load`. When `loadSession`
   is not true, the reason is `load_unsupported`. Any other identity attempts
   load when `loadSession` is advertised. A runtime named `claude-code` is
   judged by the adapter it actually runs. History replayed while `session/load`
   is in flight is not stored as a new `worker.update` and is not forwarded.
-  `running` or `starting` stays `in_flight_turn`. codex-acp 2.7.0's load
+  `running` or `starting` stays `in_flight_turn`. codex-acp 2.12.1's load
   response has no `sessionId`, so `session_mismatch` does not fire for it.
   The stdio stub covers an allowlisted restore, a wrong version, a runtime
   that does not advertise `loadSession`, a failed `session/load`, and replay

@@ -235,8 +235,8 @@ describe("tigercat runtime list and test", () => {
       const runtimes = JSON.parse(listed) as Array<{ name: string; testMode?: string; adapter?: { version: string } }>;
       expect(runtimes.map((runtime) => runtime.name)).toEqual(["claude-code", "codex"]);
       expect(runtimes.every((runtime) => runtime.testMode === "dry-run")).toBe(true);
-      expect(runtimes[0]?.adapter?.version).toBe("0.108.0");
-      expect(runtimes[1]?.adapter?.version).toBe("2.7.0");
+      expect(runtimes[0]?.adapter?.version).toBe("0.113.0");
+      expect(runtimes[1]?.adapter?.version).toBe("2.12.1");
 
       for (const name of ["claude-code", "codex"]) {
         let out = "";
