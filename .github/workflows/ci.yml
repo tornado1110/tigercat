@@ -33,7 +33,7 @@ jobs:
           I18N_BASE: ${{ github.event.pull_request.base.sha }}
         run: npm run docs:i18n-check -- --base "$I18N_BASE"
       - run: npm test
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: acp-tck v0.4.0 (win32 killpg teardown is unverified, not a pass)
         id: tck
         run: npm run test:tck
